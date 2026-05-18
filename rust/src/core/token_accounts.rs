@@ -184,7 +184,9 @@ impl TokenAccountSupport {
             | ProviderId::Crof
             | ProviderId::StepFun
             | ProviderId::Venice
-            | ProviderId::OpenAIApi => None,
+            | ProviderId::OpenAIApi
+            | ProviderId::Nous
+            | ProviderId::Xai => None,
         }
     }
 

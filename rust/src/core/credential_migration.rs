@@ -352,6 +352,8 @@ pub fn account_name_for_provider(provider: ProviderId) -> &'static str {
         ProviderId::StepFun => "stepfun-token",
         ProviderId::Venice => "venice-api-token",
         ProviderId::OpenAIApi => "openaiapi-token",
+        ProviderId::Nous => "nous-api-token",
+        ProviderId::Xai => "xai-api-token",
     }
 }
 
