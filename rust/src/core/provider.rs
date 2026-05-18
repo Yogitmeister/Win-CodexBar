@@ -52,6 +52,8 @@ pub enum ProviderId {
     StepFun,
     Venice,
     OpenAIApi,
+    Nous,
+    Xai,
 }
 
 impl ProviderId {
@@ -99,6 +101,8 @@ impl ProviderId {
             ProviderId::StepFun,
             ProviderId::Venice,
             ProviderId::OpenAIApi,
+            ProviderId::Nous,
+            ProviderId::Xai,
         ]
     }
 
@@ -146,6 +150,8 @@ impl ProviderId {
             ProviderId::StepFun => "stepfun",
             ProviderId::Venice => "venice",
             ProviderId::OpenAIApi => "openaiapi",
+            ProviderId::Nous => "nous",
+            ProviderId::Xai => "xai",
         }
     }
 
@@ -193,6 +199,8 @@ impl ProviderId {
             ProviderId::StepFun => "StepFun",
             ProviderId::Venice => "Venice",
             ProviderId::OpenAIApi => "OpenAI API",
+            ProviderId::Nous => "Nous",
+            ProviderId::Xai => "xAI (Grok)",
         }
     }
 
@@ -243,6 +251,8 @@ impl ProviderId {
             ProviderId::StepFun => None,
             ProviderId::Venice => None,
             ProviderId::OpenAIApi => None,
+            ProviderId::Nous => None,
+            ProviderId::Xai => None,
         }
     }
 
@@ -296,6 +306,8 @@ impl ProviderId {
             "openaiapi" | "openai-api" | "openai api" | "openai-balance" => {
                 Some(ProviderId::OpenAIApi)
             }
+            "nous" | "nous-qwen" | "qwen3.6" => Some(ProviderId::Nous),
+            "xai" | "x.ai" | "grok" | "x-ai" | "xai (grok)" => Some(ProviderId::Xai),
             _ => None,
         }
     }
@@ -493,6 +505,9 @@ pub fn cli_name_map() -> HashMap<&'static str, ProviderId> {
     map.insert("step-fun", ProviderId::StepFun);
     map.insert("openai-api", ProviderId::OpenAIApi);
     map.insert("openai-balance", ProviderId::OpenAIApi);
+    map.insert("grok", ProviderId::Xai);
+    map.insert("x.ai", ProviderId::Xai);
+    map.insert("x-ai", ProviderId::Xai);
     map
 }
 
@@ -503,7 +518,7 @@ mod tests {
     #[test]
     fn test_provider_id_all() {
         let all = ProviderId::all();
-        assert_eq!(all.len(), 41);
+        assert_eq!(all.len(), 43);
         assert!(all.contains(&ProviderId::Claude));
         assert!(all.contains(&ProviderId::Codex));
         assert!(all.contains(&ProviderId::Kimi));
@@ -525,6 +540,7 @@ mod tests {
         assert!(all.contains(&ProviderId::StepFun));
         assert!(all.contains(&ProviderId::Venice));
         assert!(all.contains(&ProviderId::OpenAIApi));
+        assert!(all.contains(&ProviderId::Nous));
     }
 
     #[test]

@@ -12,9 +12,9 @@ use crate::providers::{
     CopilotProvider, CrofProvider, CursorProvider, DeepSeekProvider, DoubaoProvider,
     FactoryProvider, GeminiProvider, InfiniProvider, JetBrainsProvider, KiloProvider,
     KimiK2Provider, KimiProvider, KiroProvider, ManusProvider, MiMoProvider, MiniMaxProvider,
-    MistralProvider, NanoGPTProvider, OllamaProvider, OpenAIApiProvider, OpenCodeGoProvider,
+    MistralProvider, NanoGPTProvider, NousProvider, OllamaProvider, OpenAIApiProvider, OpenCodeGoProvider,
     OpenCodeProvider, OpenRouterProvider, PerplexityProvider, StepFunProvider, SyntheticProvider,
-    VeniceProvider, VertexAIProvider, WarpProvider, WindsurfProvider, ZaiProvider,
+    VeniceProvider, VertexAIProvider, WarpProvider, WindsurfProvider, XaiProvider, ZaiProvider,
 };
 
 /// Instantiate the concrete [`Provider`] implementation for a given [`ProviderId`].
@@ -46,6 +46,7 @@ pub fn instantiate(id: ProviderId) -> Box<dyn Provider> {
         ProviderId::JetBrains => Box::new(JetBrainsProvider::new()),
         ProviderId::Alibaba => Box::new(AlibabaProvider::new()),
         ProviderId::NanoGPT => Box::new(NanoGPTProvider::new()),
+        ProviderId::Nous => Box::new(NousProvider::new()),
         ProviderId::Infini => Box::new(InfiniProvider::default()),
         ProviderId::Perplexity => Box::new(PerplexityProvider::new()),
         ProviderId::Abacus => Box::new(AbacusProvider::new()),
@@ -64,6 +65,7 @@ pub fn instantiate(id: ProviderId) -> Box<dyn Provider> {
         ProviderId::StepFun => Box::new(StepFunProvider::new()),
         ProviderId::Venice => Box::new(VeniceProvider::new()),
         ProviderId::OpenAIApi => Box::new(OpenAIApiProvider::new()),
+        ProviderId::Xai => Box::new(XaiProvider::new()),
     }
 }
 

@@ -134,6 +134,8 @@ export const PROVIDER_ICON_REGISTRY: Record<string, ProviderIcon> = {
   stepfun:     { id: "stepfun",     brandColor: "#999999", fallbackLetter: "S" },
   venice:      { id: "venice",      brandColor: "#111827", fallbackLetter: "V" },
   openaiapi:   { id: "openaiapi",   brandColor: "#10a37f", fallbackLetter: "O" },
+  nous:        { id: "nous",        brandColor: "#7c3aed", fallbackLetter: "N" },
+  xai:         { id: "xai",         brandColor: "#000000", fallbackLetter: "X" },
 };
 
 const ALIASES: Record<string, string> = {
@@ -163,6 +165,10 @@ const ALIASES: Record<string, string> = {
   "step-fun": "stepfun",
   "openai api": "openaiapi",
   "openai-api": "openaiapi",
+  "xai (grok)": "xai",
+  "x.ai": "xai",
+  "x-ai": "xai",
+  grok: "xai",
 };
 
 function normalize(id: string): string {
